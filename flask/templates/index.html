@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasyfikator Guzów Mózgu - ResNet50</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-main">
+                <h1>Aplikacja do klasyfikacji guzów mózgu</h1>
+                <p class="subtitle">Demonstracyjna analiza obrazów MRI z wykorzystaniem sieci neuronowej ResNet50</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <section class="upload-section">
+                    <h2>Analiza obrazu MRI</h2>
+                    <form action="/predict" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <div class="file-input-wrapper">
+                            <input type="file" name="file" id="fileInput" accept="image/*" required>
+                            <label for="fileInput" class="file-label">
+                                <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
+                                <span id="fileName">Kliknij aby wybrać lub przeciągnij plik tutaj</span>
+                            </label>
+                        </div>
+                        
+                        <div id="imagePreview" class="image-preview"></div>
+                        
+                        <button type="submit" class="btn-submit">Przeprowadź analizę</button>
+                    </form>
+                </section>
+
+                <aside class="info-section">
+                    <h3>Specyfikacja techniczna</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Format plików</span>
+                            <span class="info-value">JPG, JPEG, PNG</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Maksymalny rozmiar</span>
+                            <span class="info-value">16 MB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Model</span>
+                            <span class="info-value">ResNet50 (ImageNet)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Rozdzielczość</span>
+                            <span class="info-value">224×224 px</span>
+                        </div>
+                    </div>
+
+                    <div class="classes-info">
+                        <h4>Klasyfikowane typy zmian</h4>
+                        <ul class="classes-list">
+                            <li>Glejak (Glioma)</li>
+                            <li>Oponiak (Meningioma)</li>
+                            <li>Guz przysadki (Pituitary)</li>
+                            <li>Brak zmian (No Tumor)</li>
+                        </ul>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <h4>Informacja</h4>
+                        <p>Niniejsze narzędzie ma wyłącznie charakter demonstracyjny i edukacyjny. Nie stanowi narzędzia diagnostycznego ani klinicznego i nie powinno być wykorzystywane do podejmowania decyzji medycznych.</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="project-info">
+                    <p class="author"><strong>Autor:</strong> Kacper Kwasek (nr albumu 42927)</p>
+                    <p class="supervisor"><strong>Promotor:</strong> mgr inż. Marcin Kacprowicz</p>
+                    <p class="year">Projekt inżynierski - Informatyka, studia niestacjonarne</p>
+                </div>
+                <div class="footer-logo">
+                    <p class="university-footer">Uniwersytet Vizja</p>
+                    <p class="year-footer">Warszawa, 2026</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    
+</body>
+</html>

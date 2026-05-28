@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wynik Analizy - Klasyfikator Guzów Mózgu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-main">
+                <h1>Wynik analizy obrazu MRI</h1>
+                <p class="subtitle">Demonstracyjna analiza z wykorzystaniem sieci neuronowej ResNet50</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <!-- LEWA STRONA: Obrazy -->
+                <section class="images-section">
+                    <h2>Analiza wizualna</h2>
+                    
+                    <!-- Oryginalny obraz -->
+                    <div class="image-display">
+                        <h3>Przesłany obraz MRI</h3>
+                        <div class="image-wrapper">
+                            <img src="{{ url_for('static', filename=result.image_path) }}" alt="Obraz MRI">
+                        </div>
+                        <p class="image-meta">Rozdzielczość: {{ result.image_size[0] }}×{{ result.image_size[1] }} pikseli</p>
+                    </div>
+
+                    {% if result.gradcam_path %}
+                    <div class="image-display">
+                    <h3>Wizualizacja GradCAM</h3>
+                    <div class="image-wrapper">
+                        <img src="{{ url_for('static', filename=result.gradcam_path) }}" alt="GradCAM">
+                    </div>
+                    <p class="gradcam-info">Czerwone obszary wskazują regiony o największym wpływie na decyzję modelu</p>
+                </div>
+                {% endif %}
+                </section>
+
+                <!-- PRAWA STRONA: Parametry -->
+                    <aside class="info-section">
+                        <h3>Wynik klasyfikacji</h3>
+                        
+                        <!-- Predykcja -->
+                    <div class="prediction-card">
+                        <div class="prediction-class">
+                            <span class="class-label">Wykryto:</span>
+                            <span class="class-value">{{ result.class_name }}</span>
+                        </div>
+                        
+                        <div class="confidence-display">
+                            <div class="confidence-header">
+                                <span class="confidence-label">Pewność modelu:</span>
+                                <span class="confidence-value">{{ result.confidence }}%</span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: {{ result.confidence }}%"></div>
+                            </div>
+                        </div>
+                        
+                        {% if result.all_probabilities %}
+                        <div class="all-probabilities">
+                            <h5>Wszystkie prawdopodobieństwa:</h5>
+                            {% for class_name, prob in result.all_probabilities.items() %}
+                            <div class="prob-item">
+                                <span class="prob-label">{{ class_name }}:</span>
+                                <span class="prob-value">{{ "%.2f"|format(prob) }}%</span>
+                                <div class="prob-bar-mini">
+                                    <div class="prob-fill-mini" style="width: {{ prob }}%"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <!-- Informacja -->
+                    <div class="disclaimer-box">
+                        <h4>Informacja</h4>
+                        <p>Wynik ma charakter demonstracyjny i edukacyjny. Nie stanowi narzędzia diagnostycznego ani klinicznego.</p>
+                    </div>
+
+                    <!-- Akcje -->
+                    <div class="result-actions">
+                        <a href="/" class="btn-submit">Analizuj kolejny obraz</a>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="project-info">
+                    <p class="author"><strong>Autor:</strong> Kacper Kwasek (nr albumu 42927)</p>
+                    <p class="supervisor"><strong>Promotor:</strong> mgr inż. Marcin Kacprowicz</p>
+                    <p class="year">Projekt inżynierski - Informatyka, studia niestacjonarne</p>
+                </div>
+                <div class="footer-logo">
+                    <p class="university-footer">Uniwersytet Vizja</p>
+                    <p class="year-footer">Warszawa, 2026</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
